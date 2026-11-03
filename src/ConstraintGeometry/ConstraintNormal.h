@@ -66,8 +66,8 @@ public:
         return m_dirs.size();
     }
 
-    /// The two unit directions orthogonal to `axis` (and to each other): the transverse directions of a sliding constraint.
-    /// Empty if `axis` is null.
+    /// The two unit directions orthogonal to `axis` (and to each other): the transverse directions of a sliding
+    /// constraint. Empty if `axis` is null.
     static ConstraintNormal transverse(const type::Vec3 &axis) {
         ConstraintNormal axisOnly(axis);
         ConstraintNormal result;
@@ -147,7 +147,9 @@ public:
         if (i >= m_functions.size() || offset == 0.0) return;
         ViolationFunction previous = m_functions[i];
         m_functions[i] = [previous, offset](const typename FIRST::SPtr &first, const typename SECOND::SPtr &second,
-                                            const type::Vec3 &normal) { return previous(first, second, normal) - offset; };
+                                            const type::Vec3 &normal) {
+            return previous(first, second, normal) - offset;
+        };
     }
 
 protected:
